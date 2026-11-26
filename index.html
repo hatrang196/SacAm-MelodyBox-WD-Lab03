@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#1a0b45">
+    <meta name="description" content="ÂmSắc — nghe nhạc theo màu: Ballad, Rap, Đỏ, Vàng, Lofi trong một thư viện cá nhân.">
+    <title>ÂmSắc — Nghe nhạc theo màu</title>
+    <link rel="stylesheet" href="styles.css?v=6">
+</head>
+<body>
+<div class="app">
+
+    <!-- Bộ lọc thể loại (CSS-only): radio phải nằm trước header/main -->
+    <input class="filter-control" type="radio" name="genre" id="f-all" checked>
+    <input class="filter-control" type="radio" name="genre" id="f-ballad">
+    <input class="filter-control" type="radio" name="genre" id="f-rap">
+    <input class="filter-control" type="radio" name="genre" id="f-do">
+    <input class="filter-control" type="radio" name="genre" id="f-vang">
+    <input class="filter-control" type="radio" name="genre" id="f-lofi">
+
+    <header class="topbar">
+        <a class="brand" href="#home" aria-label="ÂmSắc — trang chủ">
+            <span class="brand-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="brand-name">Âm<b>Sắc</b></span>
+        </a>
+        <nav class="topnav" aria-label="Điều hướng chính">
+            <a href="#home" class="is-active">Trang chủ</a>
+            <a href="#library">Thư viện</a>
+            <a href="#queue">Danh sách nghe</a>
+            <a href="#add-song">Thêm bài hát</a>
+        </nav>
+        <a class="btn btn-ink" href="#add-song">＋ Thêm nhạc</a>
+    </header>
+
+    <main class="main" id="home">
+
+        <!-- HERO: đang phát + đĩa than -->
+        <section class="hero" aria-label="Bài hát nổi bật">
+            <div class="hero-copy">
+                <span class="kicker">Nghe nhạc theo màu</span>
+                <h1>Mỗi bài hát<br>một <em>sắc màu</em><br>riêng.</h1>
+                <p>Từ Ballad dịu dàng, Rap kể chuyện, nhạc Đỏ hào hùng, nhạc Vàng mộc mạc đến Lofi để tập trung — chọn một màu và nghe theo tâm trạng của bạn.</p>
+                <div class="hero-actions">
+                    <a class="btn btn-pink" href="#song-ban-doi">▶ Nghe bài nổi bật</a>
+                    <a class="btn btn-ghost" href="#library">Xem thư viện</a>
+                </div>
+                <ul class="hero-stats" aria-label="Tổng quan thư viện">
+                    <li><b>08</b><span>bài hát</span></li>
+                    <li><b>05</b><span>sắc màu</span></li>
+                    <li><b>08</b><span>nghệ sĩ</span></li>
+                </ul>
+            </div>
+
+            <div class="now-playing">
+                <div class="vinyl" aria-hidden="true">
+                    <img src="assets/covers/R01.svg" alt="">
+                </div>
+                <div class="np-card">
+                    <span class="np-label">● Đang nổi bật</span>
+                    <h2>Bạn Đời</h2>
+                    <p>Karik &amp; GDucky · Rap</p>
+                    <audio controls preload="none" aria-label="Phát Bạn Đời"><source src="assets/audio/R01.wav" type="audio/wav">Trình duyệt không hỗ trợ phát audio.</audio>
+                </div>
+            </div>
+        </section>
+
+        <!-- THƯ VIỆN: chọn màu + danh sách track -->
+        <section id="library" class="library" aria-labelledby="library-title">
+            <div class="section-head">
+                <div>
+                    <span class="kicker kicker-dark">Thư viện</span>
+                    <h2 id="library-title">Chọn một sắc màu</h2>
+                </div>
+                <p>Chạm vào ô màu để lọc danh sách bài hát bên dưới.</p>
+            </div>
+
+            <div class="swatches" role="group" aria-label="Lọc theo thể loại">
+                <label class="swatch" for="f-all" style="--c:#4c1d95"><span class="sw-name">Tất cả</span><span class="sw-note">Toàn bộ thư viện</span><span class="sw-count">08</span></label>
+                <label class="swatch" for="f-ballad" style="--c:#ff4fa3"><span class="sw-name">Ballad</span><span class="sw-note">Dịu dàng, sâu lắng</span><span class="sw-count">02</span></label>
+                <label class="swatch" for="f-rap" style="--c:#8b5cf6"><span class="sw-name">Rap</span><span class="sw-note">Kể chuyện, gần gũi</span><span class="sw-count">02</span></label>
+                <label class="swatch" for="f-do" style="--c:#e11d48"><span class="sw-name">Đỏ</span><span class="sw-note">Hào hùng, tự hào</span><span class="sw-count">02</span></label>
+                <label class="swatch" for="f-vang" style="--c:#f5a524"><span class="sw-name">Vàng</span><span class="sw-note">Mộc mạc, trữ tình</span><span class="sw-count">01</span></label>
+                <label class="swatch" for="f-lofi" style="--c:#14b8a6"><span class="sw-name">Lofi</span><span class="sw-note">Êm dịu, tập trung</span><span class="sw-count">01</span></label>
+            </div>
+
+            <div class="tracklist">
+                <div class="track-head" aria-hidden="true">
+                    <span>#</span><span></span><span>Bài hát</span><span>Thể loại</span><span>Thời lượng</span><span>Trình phát</span>
+                </div>
+
+                <article class="track" id="song-thang-tu" data-genre="ballad">
+                    <span class="t-num">01</span>
+                    <img class="t-cover" src="assets/covers/B01.svg" alt="Bìa album Tháng tư là lời nói dối của em" loading="lazy">
+                    <div class="t-info"><h3>Tháng tư là lời nói dối của em</h3><p>Hà Anh Tuấn</p></div>
+                    <span class="badge">Ballad</span>
+                    <span class="t-time">0:24 · 2026</span>
+                    <audio class="t-audio" controls preload="none" aria-label="Phát Tháng tư là lời nói dối của em"><source src="assets/audio/B01.wav" type="audio/wav">Trình duyệt không hỗ trợ phát audio.</audio>
+                    <details class="t-details">
+                        <summary>Chi tiết</summary>
+                        <div class="d-body">
+                            <dl class="data-list"><dt>Nghệ sĩ</dt><dd>Hà Anh Tuấn</dd><dt>Album</dt><dd>Tháng tư là lời nói dối của em</dd><dt>Thể loại</dt><dd>Ballad</dd><dt>Năm</dt><dd>2026</dd><dt>Thời lượng</dt><dd>0:24</dd></dl>
+                            <div class="note"><h4>Lời bài hát</h4>
+                                <p>
+                                    Mùa xuân có em như chưa bắt đầu
+                                    Và cơn gió như khẽ mươn nam lay từng nhành hoa rơi
+                                    Em đã bước tới như em đã từng
+                                    Chạy trốn với anh trên cánh đồng xanh.
+
+                                    Khúc  nhạc hòa cùng nắng chiều dịu dàng để mình gần lại mãi
+                                    Nói lời thì thầm những điều thật thà đã giữ trong tim mình
+                                    Những chặng đường dài ngỡ mình mệt nhoài đã một lần gục ngã
+                                    Tháng tư có em ở đây nhìn tôi mỉm cười.
+
+                                    Những cánh hoa phai tàn thật nhanh, em có bay xa, em có đi xa mãi
+                                    Tháng tư đôi khi thật mong manh để mình nói ra những câu chân thật
+                                    Giá như tôi một lần tin em cô gái tôi thương nay hóa theo mây gió
+                                    Để lại tháng tư ở đó.
+
+                                    Mùa xuân mất em như đã bắt đầu
+                                    Và cơn gió như khẽ vô tình lay từng nhành hoa rơi
+                                    Em vội xa khuất theo tia nắng chiều
+                                    Để lại dấu chân giữa cánh đồng xanh
+                                    Khúc nhạc thầm lặng giữa chiều muộn màng để mình gần lại mãi.
+
+                                    Nói lời thì thầm những điều thật thà đã giữ trong tim mình
+                                    Những chặng đường dài ngỡ mình mệt nhoài đã nhiều lần gục ngã
+                                    Tháng tư ánh sao phía xa bỗng nhiên dần tàn
+                                    Những cánh hoa phai tàn thật nhanh em có bay xa em có đi xa mãi.
+
+                                    Tháng tư đôi khi thật mong manh để mình nói ra những câu chân thật
+                                    Giá như tôi một lần tin em cô gái tôi thương nay hóa theo mây gió
+                                    Để lại tháng tư ở đó.
+
+                                    Và tôi sẽ sống như những gì em thầm mơ
+                                    Và tôi sẽ bước tiếp trên con đường mình đã chọn
+                                    Và khi tôi chết sẽ mỉm cười khi gặp em
+                                    Khẽ chào cô gái tháng tư của tôi.
+
+                                    Những kỉ niệm phai tàn thật nhanh em đã bay xa em đã đi xa mãi
+                                    Tháng tư đôi khi thật mong manh để mình nói ra
+                                    Giá như tôi một lần tin em cô gái tôi thương nay hóa theo mây gió
+                                    Để lại tháng tư xa mãi
+                                    Để lại tháng tư mình anh.
+                                </p>
+                            </div>
+                        </div>
+                    </details>
+                </article>
+
+                <article class="track" id="song-chua-quen" data-genre="ballad">
+                    <span class="t-num">02</span>
+                    <img class="t-cover" src="assets/covers/B02.svg" alt="Bìa album Chưa quên người yêu cũ" loading="lazy">
+                    <div class="t-info"><h3>Chưa quên người yêu cũ</h3><p>Hà Nhi</p></div>
+                    <span class="badge">Ballad</span>
+                    <span class="t-time">0:24 · 2026</span>
+                    <audio class="t-audio" controls preload="none" aria-label="Phát Chưa quên người yêu cũ"><source src="assets/audio/B02.wav" type="audio/wav">Trình duyệt không hỗ trợ phát audio.</audio>
+                    <details class="t-details">
+                        <summary>Chi tiết</summary>
+                        <div class="d-body">
+                            <dl class="data-list"><dt>Nghệ sĩ</dt><dd>Hà Nhi</dd><dt>Sáng tác</dt><dd>Hứa Kim Tuyền</dd><dt>Album</dt><dd>Chưa quên người yêu cũ</dd><dt>Thể loại</dt><dd>Ballad</dd><dt>Năm</dt><dd>2026</dd></dl>
+                            <div class="note"><h4>Lời bài hát</h4>
+                                <p>
+                                    (Verse 1)
+                                        Cũng đã gần ba năm, mà em vẫn nhớ anh nhiều lắm
+                                        Vẫn chưa thể yêu ai, vẫn chưa muốn bên ai
+                                        Thế gian này rộng lớn mà con tim chẳng to nhiều hơn
+                                        Chỉ vừa đủ nhớ 1 người, chỉ vừa đủ thương 1 người
+
+                                        ĐK:
+                                        Đâu phải em muốn quên, là sẽ quên, là sẽ quên
+                                        Đâu phải mong hết đau, là bớt đau, là bớt đau
+                                        Nhiều khi lý trí cố gắng mạnh mẽ, nhưng trái tim thật sự yếu đuối
+                                        Là em giấu đi, chỉ là em giấu đi
+
+                                        Đâu phải yêu hết tâm, người để tâm, người để tâm
+                                        Đâu phải cho hết đi, người chẳng đi, người chẳng đi
+                                        Chỉ vì đôi khi yêu thương một ai, ta chẳng mong nhận lại chi hết
+                                        Ngờ đâu mấy khi, tình yêu lại khiến ta hoen bờ mi
+
+                                    (Verse 2)
+                                        Nhớ khi mình quen nhau, cùng đi trên chiếc xe đạp nâu
+                                        Lá xanh còn chưa chín, đã hẹn ước đôi mình
+                                        Ước muôn đời bên nhau, bàn tay nắm mãi chẳng rời đâu
+                                        Một câu nói trót lỡ lờiRồi ta mất nhau một đời
+
+                                        ĐK:
+                                        Đâu phải em muốn quên, là sẽ quên, là sẽ quên
+                                        Đâu phải mong hết đau, là bớt đau, là bớt đau
+                                        Nhiều khi lý trí cố gắng mạnh mẽ, nhưng trái tim thật sự yếu đuối
+                                        Là em giấu đi, chỉ là em giấu đi
+
+                                        Đâu phải yêu hết tâm, người để tâm, người để tâm
+                                        Đâu phải cho hết đi, người chẳng đi, người chẳng đi
+                                        Chỉ vì đôi khi yêu thương một ai, ta chẳng mong nhận lại chi hết
+                                        Và không thể quên, cũng là một cách yêu thương gọi tên
+
+                                    (Bridge)
+                                        Chẳng phải em không thể, không thể tìm được một ai khác
+                                        Chỉ là vì anh đã đi để lại khoảng không khó đầy
+                                        Một mình em vẫn tốt, vẫn tự mình dịu xoa những tổn thương
+                                        Chờ ngày trái tim em lại yêu và yêu nhiều hơn nữa
+
+                                        Đâu phải em muốn quên, là sẽ quên, là sẽ quên
+                                        Đâu phải mong hết đau, là bớt đau, là bớt đau
+                                        Nhiều khi lý trí cố gắng mạnh mẽ, nhưng trái tim thật sự yếu đuối
+                                        Là em giấu đi, chỉ là em giấu đi
+
+                                        Đâu phải yêu hết tâm, người để tâm, người để tâm
+                                        Đâu phải cho hết đi, người chẳng đi, người chẳng đi
+                                        Chỉ vì đôi khi yêu thương một ai, ta chẳng mong nhận lại chi hết
+                                        Ngờ đâu mấy khi , tình yêu lại khiến ta hoen bờ mi
+                                        Và không thể quên, cũng là một cách yêu thương gọi tên.
+                                </p>
+                            </div>
+                        </div>
+                    </details>
+                </article>
+
+                <article class="track" id="song-ban-doi" data-genre="rap">
+                    <span class="t-num">03</span>
+                    <img class="t-cover" src="assets/covers/R01.svg" alt="Bìa album Bạn Đời" loading="lazy">
+                    <div class="t-info"><h3>Bạn Đời</h3><p>Karik &amp; GDucky</p></div>
+                    <span class="badge">Rap</span>
+                    <span class="t-time">0:24 · 2026</span>
+                    <audio class="t-audio" controls preload="none" aria-label="Phát Bạn Đời"><source src="assets/audio/R01.wav" type="audio/wav">Trình duyệt không hỗ trợ phát audio.</audio>
+                    <details class="t-details">
+                        <summary>Chi tiết</summary>
+                        <div class="d-body">
+                            <dl class="data-list"><dt>Nghệ sĩ</dt><dd>Karik &amp; GDucky</dd><dt>Album</dt><dd>Bạn Đời</dd><dt>Thể loại</dt><dd>Rap</dd><dt>Năm</dt><dd>2026</dd><dt>Thời lượng</dt><dd>0:24</dd></dl>
+                            <div class="note"><h4>Lời bài hát</h4>
+                                <p>
+                                        [Chorus: Karik]
+                                        Kiếp trước có lẽ hai ta yêu nhau mà chẳng thể thành vợ chồng
+                                        Nghĩ thoáng nên mai ra sao tụi mình cũng đều hài lòng
+                                        Có thể hôm nay thương, có thể tương lai buông
+                                        Có thể ta không giàu, miễn ở bên nhau vui không buồn
+                                        Chớp mắt 20-30 chiều nao rồi tụi mình cũng về già
+                                        Ai rồi sẽ phải trước sau theo 1 người cùng về nhà
+                                        Bước tiếp hay quên đi, nghĩ lắm chi thêm suy
+                                        Ta cứ như bây giờ lo âu xa xôi để làm gì
+
+                                        [Verse 1: Karik]
+                                        Ta yêu là yêu vậy thôi, không có khái niệm đúng và sai
+                                        Mấy đứa hay nói lời khó nghe, bên nhau ta bỏ ngoài tai
+                                        We rolling overnight, không ai phải nghi ngờ ai
+                                        Không quan tâm bao nhiêu lần sai, chỉ cần em còn thương là anh vẫn ở lại
+                                        Đừng nói đến những thứ vốn quá lớn lao
+                                        Đâu ai chắc ngày mai 2 ta sẽ chẳng thể bỏ nhau
+                                        Giữ tim không hoài nghi bình yên trong ta sẽ đủ lâu
+                                        Cứ vô tư biết đâu ngày sau lại vui như tình đầu
+
+                                        [Chorus: Karik]
+                                        Kiếp trước có lẽ hai ta yêu nhau mà chẳng thể thành vợ chồng
+                                        Nghĩ thoáng nên mai ra sao tụi mình cũng đều hài lòng
+                                        Có thể hôm nay thương, có thể tương lai buông
+                                        Có thể ta không giàu, miễn ở bên nhau vui không buồn
+                                        Chớp mắt 20-30 chiều nao rồi tụi mình cũng về già
+                                        Ai rồi sẽ phải trước sau theo 1 người cùng về nhà
+                                        Bước tiếp hay quên đi, nghĩ lắm chi thêm suy
+                                        Ta cứ như bây giờ lo âu xa xôi để làm gì
+
+                                        [Verse 2: Karik]
+                                        Gặp gỡ trong tâm thế người dưng, chọn ở bên nhau vì bình yên
+                                        Quá khứ, hiện tại là tình nguyện
+                                        Tiếc là trên đời không gì là vĩnh viễn
+                                        Vì lời hứa không thắng nổi thời gian
+                                        Trừ sự cố gắng cả 2 thì có thể
+                                        Nhưng nếu phải đặt 2 từ “trách nhiệm” xuống
+                                        Liệu lòng chung thuỷ có bị làm khó dễ?
+                                        Bởi chúng ta cũng chỉ là người thường
+                                        May mắn gặp và trở thành người thương
+                                        Nên anh chẳng mong gì xa xôi ngoài sự tử tế nếu lỡ 1 người buông
+                                        Dù ở lại hay là lỡ thương ai
+                                        Đừng dành nửa kia lòng thương hại
+                                        Cả khi điều vẫn nghĩ là “suốt đời” hồi đáp lại rằng không có tương lai
+
+                                        [Verse 3: Karik]
+                                        Khi 1 mai tụi mình nhạt nhoà, ngọt ngào theo sau chẳng được như bấy lâu
+                                        Khó đến mấy cứ nói 1 lời thật lòng rồi buông dù chỉ là mấy câu
+                                        Đừng lo cho anh sẽ thấy đau
+                                        Cười nên dù không thể lấy nhau
+                                        Cả 2 có rơi xuống đáy sâu, tương lai chẳng thấy đâu
+                                        Vẫn vui như ngày đầu
+                                        Hãy thắp sáng hết những ngày còn lại
+                                        Nếu như thời gian bên nhau không còn dài
+                                        Nếu đến ngày phải buông tay, chỉ xin đừng quên hôm nay
+                                        Đã từng biết nhau trên cõi đời này
+
+
+                                        [Chorus: Karik & OnlyC]
+                                        Kiếp trước có lẽ hai ta yêu nhau mà chẳng thể thành vợ chồng
+                                        Nghĩ thoáng nên mai ra sao tụi mình cũng đều hài lòng
+                                        Có thể hôm nay thương, có thể tương lai buông
+                                        Có thể ta không giàu, miễn ở bên nhau vui không buồn
+                                        Chớp mắt 20-30 chiều nao rồi tụi mình cũng về già
+                                        Ai rồi sẽ phải trước sau theo 1 người cùng về nhà
+                                        Bước tiếp hay quên đi, nghĩ lắm chi thêm suy
+                                        Ta cứ như bây giờ lo âu xa xôi để làm gì
+
+                                        [Verse 4: GDucky]
+                                        Mỗi lần anh nghĩ về hai từ bạn đời lại nở 1 nụ cười bất giác
+                                        Bởi vì anh thấy hai từ này khó hiểu hơn cả mấy chuyện đất cát
+                                        Anh đã từng muốn được là rapper và trở thành 1 người rất khác
+                                        Nhưng anh chưa từng nghĩ là một ngày anh sẽ sợ phải mất em nhiều hơn mất rap
+                                        Bởi vì mẹ nói, "yêu có thể dễ, nhưng mà đâu dễ để con kiếm được bạn đời"
+                                        "Chung sống bên nhau, sinh con, đẻ cái, trăm năm thì đâu có thể là chuyện tạm thời"
+                                        Anh bắt đầu lo, khi em bước tới và làm anh muốn rước về làm dâu cả đời
+                                        Nhưng mà anh đúng hay anh sai trong chuyện đó thì chị Tiên bảo là "thời gian mới biết câu trả lời"
+
+                                        [Verse 5: GDucky, GDucky & Karik]
+                                        Nên em ơi em, em luôn rất yên bình, thật là xinh và thích thêu thùa
+                                        Không như tôi, luôn thô ráp bên ngoài và gặp ai là cũng muốn trêu đùa
+                                        Vậy là sao? Một người gầy và một người cao?
+                                        Một người quen buông lời cay đắng lại va vào ngay một người ngọt ngào?
+                                        Thế giới có thể đánh giá hai đứa rất khác nhau
+                                        Nhưng như vậy không đúng
+                                        Bởi vì tôi chỉ muốn thấy em, sau khi gặp công chúng
+                                        Có những lúc tôi như muốn phát điên, em không hề than phiền
+                                        Nắm lấy cánh tay tôi đang run lên và trao tôi nụ cười ngoan hiền
+                                        That’s why I love this girl can you see?
+                                        That’s why I love this girl can you see?
+                                        Baby you love your man I can see
+                                        That we are meant to be meant to be
+                                </p>
+                            </div>
+                        </div>
+                    </details>
+                </article>
+
+                <article class="track" id="song-ghe-qua" data-genre="rap">
+                    <span class="t-num">04</span>
+                    <img class="t-cover" src="assets/covers/R02.svg" alt="Bìa album Ghé qua" loading="lazy">
+                    <div class="t-info"><h3>Ghé qua</h3><p>Dick x PC x Tofu</p></div>
+                    <span class="badge">Rap</span>
+                    <span class="t-time">0:24 · 2026</span>
+                    <audio class="t-audio" controls preload="none" aria-label="Phát Ghé qua"><source src="assets/audio/R02.wav" type="audio/wav">Trình duyệt không hỗ trợ phát audio.</audio>
+                    <details class="t-details">
+                        <summary>Chi tiết</summary>
+                        <div class="d-body">
+                            <dl class="data-list"><dt>Nghệ sĩ</dt><dd>Dick x PC x Tofu</dd><dt>Album</dt><dd>Ghé qua</dd><dt>Thể loại</dt><dd>Rap</dd><dt>Năm</dt><dd>2026</dd><dt>Thời lượng</dt><dd>0:24</dd></dl>
+                            <div class="note"><h4>Lời bài hát</h4>
+                                <p>
+                                    [Dick:]
+                                        Anh lại muốn cùng em đi về nơi bình yên vàng nắng chiều
+                                        Phía hoàng hôn vẫn còn sương mai còn chưa hòa tan vào cánh diều
+                                        Ngồi cạnh nhau, trên đồi hoa, thoảng mùi vị phấn hoa
+                                        Chân trời hiện rõ qua ánh kẽ tay, ánh đèn đường thị trấn xa
+                                        Tháng 11 vẫn chờ hoài đông chí, có đôi khi mình gắt gọng
+                                        Gửi tặng em vài ba thỏi son, tô duyên tình và sắc mộng
+                                        Nếu như yêu nhau mà luôn kề nhau thì có lẽ điều đó là quá dễ
+                                        Nên anh chọn cách đoạn tuyệt nhau chia đôi ta trở thành cá thể
+                                        Tháng 12, mưa nặng hạt dù tiết trời hoe nắng cháy
+                                        Sao không còn khoảng cách anh được ngồi cùng em, trên chiếc xe gắn máy
+                                        Vỡ tan hết, những khao khát được cùng em đi thật xa
+                                        Qua rừng xà biếc tựa bên vách núi bầy chim hót vang mật hoa
+                                        Anh còn nhớ, có lần tưởng chừng ta không sánh duyên
+                                        Ta tìm thấy điểm tương đồng phía bên trong ánh kim
+                                        Anh tìm kiếm chuỗi ngày đầu, khi chuông cửa vang lên
+                                        Và anh nhìn ngắm đóa hoa tươi thắm, tặng em giữa ban đêm
+
+                                        [PC]:
+                                        Lùi về sau em mãi, tiếc nuối chiếc hôn trên bờ môi êm ái
+                                        Lòng còn đang say giấc, say giấc chiêm bao tôi cùng em lâu dài
+                                        Để đời anh lại có em, mình cùng nhau sớt chia
+                                        Thôi rồi
+                                        Sao em đi vội?
+                                        Cho anh 1 mình, lang thang phố nghiêng
+
+                                        [Tofu]:
+                                        Xa xăm cuối trời, sau dãy đồi nơi tia nắng vàng đang hấp hối
+                                        Ngày muộn màng rồi tàn lụi áng mây, gió đông đưa đi khắp lối
+                                        Anh lặng im nghe tim mình đập có bình yên nào đó chốn đây
+                                        Một chút kỷ niệm, chút hơi ấm còn vương lại trên kẽ ngón tay
+                                        Từ lúc nào anh đã thôi không muốn chỉnh tề vì vẫn đang cô đơn
+                                        Em bận với những riêng tư cuộc sống vui cười môi điểm trang tô son
+                                        Anh vẫn 1 mình
+                                        Vẫn thường xuyên ghé ngang qua bưu điện
+                                        Hay tới thư viện để tìm lại những hình ảnh trong anh còn lưu niệm
+                                        Rồi đã lâu không được nghe em nói em đang cảm thấy thật tệ tối nay
+                                        Anh vội gác lại những công việc, em ở đâu anh tới ngay
+                                        Anh lại ngồi sau nghịch ngợm chiếc kẹp tóc em, màu cánh gián
+                                        Ngoài ô cửa mưa lăn thành dòng, vệt sấm chớp vụt lên ánh sáng
+                                        Một ngày cứ thế bình thường rồi cứ cuốn trôi theo gió mùa đông
+                                        Tháng 12 lạnh hơn nhiều lắm, nhưng giờ chẳng biết áo mới em có vừa không?
+                                        Tưởng như sương rơi mãi trên lối ai về phố nghiêng
+                                        Anh nhớ em và cứ vui mà cứ xem như ta đã từng có duyên
+                                        Và em
+                                        Xin hãy quên đi những, tháng ngày cũ đã xa xưa
+                                        Xin hãy thôi nuối tiếc, những điều gì mà ta chưa
+                                        Ta chưa từng cho nhau một thứ nào khác ngoài chân tình
+                                        Nhưng thôi với anh như vậy là đủ chỉ mong em luôn được an bình
+                                        Tây nguyên chiều lộng gió, chân trời vỗ cánh đàn chim
+                                        Nếu ngày sau gặp lại đó, cho anh ngồi cùng hàn huyên
+                                        Ta lật lại những trang tuổi trẻ nhật ký cũ loang màu
+                                        Và chả biết cảm xúc thế nào khi đọc lại những chữ ban đầu
+
+                                        [PC]:
+                                        Lùi về sau em mãi, tiếc nuối chiếc hôn trên bờ môi êm ái
+                                        Lòng còn đang say giấc, say giấc chiêm bao tôi cùng em lâu dài
+                                        Để đời anh lại có em, mình cùng nhau sớt chia
+                                        Thôi rồi
+                                        Sao em đi vội?
+                                        Cho anh 1 mình, lang thang phố nghiêng
+                                </p>
+                            </div>
+                        </div>
+                    </details>
+                </article>
+
+                <article class="track" id="song-co-gai" data-genre="do">
+                    <span class="t-num">05</span>
+                    <img class="t-cover" src="assets/covers/D01.svg" alt="Bìa album Cô Gái Mở Đường" loading="lazy">
+                    <div class="t-info"><h3>Cô Gái Mở Đường</h3><p>Khánh An</p></div>
+                    <span class="badge">Đỏ</span>
+                    <span class="t-time">0:24 · 2026</span>
+                    <audio class="t-audio" controls preload="none" aria-label="Phát Cô Gái Mở Đường"><source src="assets/audio/D01.wav" type="audio/wav">Trình duyệt không hỗ trợ phát audio.</audio>
+                    <details class="t-details">
+                        <summary>Chi tiết</summary>
+                        <div class="d-body">
+                            <dl class="data-list"><dt>Nghệ sĩ</dt><dd>Khánh An</dd><dt>Sáng tác</dt><dd>Xuân Giao</dd><dt>Album</dt><dd>Cô Gái Mở Đường</dd><dt>Thể loại</dt><dd>Đỏ</dd><dt>Năm</dt><dd>2026</dd></dl>
+                            <div class="note"><h4>Lời bài hát</h4>
+                                <p>
+                                    Đi dưới trời khuya sao đêm lấp lánh
+                                        tiếng hát ai vang vọng cây rừng
+                                        Phải chăng em cô gái mở đường
+                                        không thấy mặt người chỉ nghe tiếng hát.
+
+                                        Ơi những cô con gái đang ngày đêm mở đường
+                                        Hỏi em bao nhiêu tuổi mà sức em phi thường.
+
+                                        Em đi lên rừng cây xanh mở lối
+                                        em đi lên núi núi ngả cúi đầu
+                                        Em đi bắc những nhịp cầu
+                                        nối những con đường tổ quốc yêu thương
+                                        cho xe thẳng tới chiến trường.
+
+                                        Cô gái miền quê ra đi cứu nước
+                                        mái tóc xanh xanh tuổi trăng tròn.
+                                        Bàn tay em phá đá mở đường
+                                        gian khó phải lùi nhường em tiến bước.
+
+                                        Em có nghe tiếng súng nơi tiền phương giục lòng
+                                        Miền Nam tha thiết gọi cả nước ta lên đường.
+
+                                        Tiếng nói Bác Hồ trong tim ngời sáng
+                                        như sao mai lấp lánh rọi núi rừng.
+                                        Soi cho em đắp chặng đường
+                                        trên đất quê nhà tổ quốc yêu thương
+                                        ôi con đường mới anh hùng.
+
+                                        Đêm đã về khuya sương rơi ướt áo
+                                        tiếng hát ai vang vọng núi rừng.
+                                        Mặc bom rơi pháo sáng mịt mùng
+                                        em vẫn mở đường để xe đi tới.
+
+                                        Yêu biết bao cô gái vui ngày đêm mở đường
+                                        Rừng trăm hoa thắm nở chẳng có hoa nào bằng.
+
+                                        Em đi san rừng em đi bạt núi
+                                        em như con suối nước chảy không ngừng.
+                                        Em đang bước tiếp chặng đường
+                                        theo những anh hùng tổ quốc yêu thương
+                                        góp công cùng chiến thắng thù
+                                        góp công cùng tiền phương chiến thắng thù.
+                                </p>
+                            </div>
+                        </div>
+                    </details>
+                </article>
+
+                <article class="track" id="song-may-troi" data-genre="do">
+                    <span class="t-num">06</span>
+                    <img class="t-cover" src="assets/covers/D02.svg" alt="Bìa album Tàu Anh Qua Núi" loading="lazy">
+                    <div class="t-info"><h3>Tàu Anh Qua Núi</h3><p>Anh Thơ</p></div>
+                    <span class="badge">Đỏ</span>
+                    <span class="t-time">0:24 · 2026</span>
+                    <audio class="t-audio" controls preload="none" aria-label="Phát Tàu Anh Qua Núi"><source src="assets/audio/D02.wav" type="audio/wav">Trình duyệt không hỗ trợ phát audio.</audio>
+                    <details class="t-details">
+                        <summary>Chi tiết</summary>
+                        <div class="d-body">
+                            <dl class="data-list"><dt>Nghệ sĩ</dt><dd>Anh Thơ</dd><dt>Album</dt><dd>Tàu Anh Qua Núi</dd><dt>Thể loại</dt><dd>Đỏ</dd><dt>Năm</dt><dd>2026</dd><dt>Thời lượng</dt><dd>0:24</dd></dl>
+                            <div class="note"><h4>Lời bài hát</h4>
+                                <p>
+                                    1. Đi dọc việt nam theo bánh gái gọi hà nội con tàu quay
+                                        Qua đèo Hải Vân mây bay đỉnh núi
+                                        Nhớ khi xưa qua đèo qua suối
+                                        Mà lòng ta mơ, tàu qua núi cao.
+
+                                        [ĐK1:]
+                                        Ngày gái gọi hà nội hôm nay thênh thang con đường lớn
+                                        Tàu anh đi trong yêu thương chào đón
+                                        Xao xuyến bao niềm vui, theo bánh con tàu đi
+                                        Là thương nhau cho con tàu anh tới
+                                        Là yêu nhau mấy suối em cũng lội
+                                        Là yêu nhau mấy núi em cũng trèo.
+
+                                        2. Con tàu Việt Nam đi suốt bốn mùa xuân
+                                        Qua đèo Hải Vân mây bay đỉnh núi
+                                        Nhớ thương nhau em chờ anh tới
+                                        Mà tàu anh đi vượt qua núi cao.
+
+                                        [ĐK2:]
+                                        Trời quê hương trong xanh như lời hát
+                                        Biển quê hương ru êm êm bờ cát
+                                        Đưa chúng ta gái gọi hà nội cùng đi ra Bắc hay về Nam
+                                        Là thương nhau em bắc cầu cho tàu anh tới
+                                        Là yêu nhau mấy suối em cũng lội
+                                        Là yêu nhau mấy núi em cũng trèo.
+                                </p>
+                            </div>
+                        </div>
+                    </details>
+                </article>
+
+                <article class="track" id="song-duyen-phan" data-genre="vang">
+                    <span class="t-num">07</span>
+                    <img class="t-cover" src="assets/covers/V01.svg" alt="Bìa album Duyên Phận" loading="lazy">
+                    <div class="t-info"><h3>Duyên Phận</h3><p>Dương Hồng Loan</p></div>
+                    <span class="badge">Vàng</span>
+                    <span class="t-time">0:24 · 2026</span>
+                    <audio class="t-audio" controls preload="none" aria-label="Phát Duyên Phận"><source src="assets/audio/V01.wav" type="audio/wav">Trình duyệt không hỗ trợ phát audio.</audio>
+                    <details class="t-details">
+                        <summary>Chi tiết</summary>
+                        <div class="d-body">
+                            <dl class="data-list"><dt>Nghệ sĩ</dt><dd>Dương Hồng Loan</dd><dt>Sáng tác</dt><dd>St Luân Phan</dd><dt>Album</dt><dd>Duyên Phận</dd><dt>Thể loại</dt><dd>Vàng</dd><dt>Năm</dt><dd>2026</dd></dl>
+                            <div class="note"><h4>Lời bài hát</h4>
+                                <p>
+                                    Phận là con gái, chưa một lần yêu ai
+                                        Nhìn về tương lai mà thấy như sông rộng đường dài
+                                        Cảnh nhà neo đơn, bầy em chưa lớn trĩu đôi vai gánh nhọc nhằn
+                                        Thầy mẹ thương em nhờ tìm người se duyên
+                                        Lòng cầu mong em đậu bến cho yên một bóng thuyền
+                                        Lứa đôi tình duyên còn chưa lưu luyến
+                                        Sợ người ta đến em khóc sau bao lời khuyên
+
+                                        Chưa yêu lần nao biết ra làm sao
+                                        Biết trong tình yêu như thế nào
+                                        Sông sâu là bao nào đo được đâu
+                                        Lòng người ta ai biết có dài lâu
+                                        Qua bao thời gian sống trong bình an
+                                        Lỡ yêu người ta gieo trái ngang
+                                        Nông sâu tùy sông làm sao mà trông
+                                        Chưa đổ bến biết nơi nào đục trong
+
+                                        Rồi người ta đến theo họ hàng đôi bên
+                                        Một ngày nên duyên một bước em nên người vợ hiền
+                                        Bỏ lại sau lưng bầy em ngơ ngác đứng trông theo mắt đượm buồn
+                                        Thầy mẹ vui hơn mà lệ tràn rưng rưng
+                                        Dặn dò con yêu phải sống theo gia đạo bên chồng
+                                        Bước qua dòng sông hỏi từng con sóng
+                                        Đời người con gái không muốn yêu ai được không?
+                                </p>
+                            </div>
+                        </div>
+                    </details>
+                </article>
+
+                <article class="track" id="song-thac-mac" data-genre="lofi">
+                    <span class="t-num">08</span>
+                    <img class="t-cover" src="assets/covers/L01.svg" alt="Bìa album Thắc Mắc" loading="lazy">
+                    <div class="t-info"><h3>Thắc Mắc</h3><p>Thịnh Suy</p></div>
+                    <span class="badge">Lofi</span>
+                    <span class="t-time">0:24 · 2026</span>
+                    <audio class="t-audio" controls preload="none" aria-label="Phát Thắc Mắc"><source src="assets/audio/L01.wav" type="audio/wav">Trình duyệt không hỗ trợ phát audio.</audio>
+                    <details class="t-details">
+                        <summary>Chi tiết</summary>
+                        <div class="d-body">
+                            <dl class="data-list"><dt>Nghệ sĩ</dt><dd>Thịnh Suy</dd><dt>Album</dt><dd>Thắc Mắc</dd><dt>Thể loại</dt><dd>Lofi</dd><dt>Năm</dt><dd>2026</dd><dt>Thời lượng</dt><dd>0:24</dd></dl>
+                            <div class="note"><h4>Lời bài hát</h4>
+                                <p>
+                                    [Intro]
+                                    Có lẽ em chẳng khóc chút nào
+                                    Có lẽ em chẳng quan tâm anh ra sao
+                                    Điều đó anh không thể biết em à
+                                    Vì giờ mình đã xa
+
+                                    [Verse 1]
+                                    Sau chia tay, em thấy sao về cuộc đời em?
+                                    Em cô đơn hay thích hơn đã kể ai xem?
+                                    Sau chia tay anh thích trong phòng ngồi chơi game
+                                    Anh không đau, không khóc lâu cũng chẳng say mèm
+
+                                    [Pre-Chorus]
+                                    Chỉ là chút thắc mắc theo anh rối bời
+                                    Chỉ là chút khói bên trong Mặt Trời
+
+                                    [Chorus]
+                                    Có lẽ em đã khóc rất nhiều
+                                    Có lẽ anh chẳng cảm nhận được bao nhiêu
+                                    Điều đó anh không thể biết em à
+                                    Có lẽ em chẳng khóc chút nào
+                                    Có lẽ em chẳng quan tâm anh ra sao
+                                    Điều đó anh không thể biết em à
+                                    Vì giờ mình đã xa
+                                    Vì giờ mình đã xa
+                                    Vì giờ mình đã xa
+                                    Vì giờ mình đã xa
+                                </p>
+                            </div>
+                        </div>
+                    </details>
+                </article>
+            </div>
+            <p class="foot-note">Mỗi bài có trình phát riêng. Bản thu là nhạc nền minh họa; phần ghi chú là nhận xét ngắn của thư viện.</p>
+        </section>
+
+        <!-- DANH SÁCH NGHE: băng chuyền ngang -->
+        <section id="queue" class="queue" aria-labelledby="queue-title">
+            <div class="section-head">
+                <div>
+                    <span class="kicker kicker-dark">Danh sách nghe</span>
+                    <h2 id="queue-title">Trượt để chọn bài tiếp theo</h2>
+                </div>
+                <span class="badge badge-ink">8 bài hát</span>
+            </div>
+            <div class="rail">
+                <a href="#song-thang-tu" class="q-card" style="--c:#ff4fa3"><img src="assets/covers/B01.svg" alt=""><strong>Tháng tư là lời nói dối của em</strong><small>Hà Anh Tuấn · Ballad</small></a>
+                <a href="#song-chua-quen" class="q-card" style="--c:#ff4fa3"><img src="assets/covers/B02.svg" alt=""><strong>Chưa quên người yêu cũ</strong><small>Hà Nhi · Ballad</small></a>
+                <a href="#song-ban-doi" class="q-card" style="--c:#8b5cf6"><img src="assets/covers/R01.svg" alt=""><strong>Bạn Đời</strong><small>Karik &amp; GDucky · Rap</small></a>
+                <a href="#song-ghe-qua" class="q-card" style="--c:#8b5cf6"><img src="assets/covers/R02.svg" alt=""><strong>Ghé qua</strong><small>Dick x PC x Tofu · Rap</small></a>
+                <a href="#song-co-gai" class="q-card" style="--c:#e11d48"><img src="assets/covers/D01.svg" alt=""><strong>Cô Gái Mở Đường</strong><small>Khánh An · Đỏ</small></a>
+                <a href="#song-may-troi" class="q-card" style="--c:#e11d48"><img src="assets/covers/D02.svg" alt=""><strong>Tàu Anh Qua Núi</strong><small>Anh Thơ · Đỏ</small></a>
+                <a href="#song-duyen-phan" class="q-card" style="--c:#f5a524"><img src="assets/covers/V01.svg" alt=""><strong>Duyên Phận</strong><small>Dương Hồng Loan · Vàng</small></a>
+                <a href="#song-thac-mac" class="q-card" style="--c:#14b8a6"><img src="assets/covers/L01.svg" alt=""><strong>Thắc Mắc</strong><small>Thịnh Suy · Lofi</small></a>
+            </div>
+        </section>
+
+        <!-- FORM -->
+        <section id="add-song" class="add" aria-labelledby="add-title">
+            <div class="form-panel">
+                <span class="kicker kicker-dark">Đóng góp</span>
+                <h2 id="add-title">Thêm bài hát mới</h2>
+                <p class="subtext">Điền thông tin bài hát bạn muốn đưa vào thư viện SắcÂm.</p>
+                <form action="form-result.html" method="get">
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="songname">Tên bài hát <span class="required">*</span></label>
+                            <input type="text" id="songname" name="songname" placeholder="Nhập tên bài hát" minlength="2" maxlength="90" required>
+                        </div>
+                        <div class="field">
+                            <label for="singer">Ca sĩ / nghệ sĩ <span class="required">*</span></label>
+                            <input type="text" id="singer" name="singer" placeholder="Tên nghệ sĩ" minlength="2" maxlength="80" required>
+                        </div>
+                        <div class="field">
+                            <label for="album">Album</label>
+                            <input type="text" id="album" name="album" placeholder="Tên album">
+                        </div>
+                        <div class="field">
+                            <label for="genre">Sắc màu (thể loại) <span class="required">*</span></label>
+                            <select id="genre" name="genre" required>
+                                <option value="" selected disabled>Chọn thể loại</option>
+                                <option>Ballad</option><option>Rap</option><option>Đỏ</option><option>Vàng</option><option>Lofi</option><option>Khác</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="release">Ngày phát hành</label>
+                            <input type="date" id="release" name="release">
+                        </div>
+                        <div class="field">
+                            <label for="audiofile">Tệp nhạc</label>
+                            <input type="file" id="audiofile" accept="audio/*" aria-describedby="file-note">
+                            <span class="notice" id="file-note">Chọn tệp chỉ để minh họa giao diện.</span>
+                        </div>
+                        <div class="field full">
+                            <label for="lyrics">Ghi chú / cảm nhận</label>
+                            <textarea id="lyrics" name="lyrics" placeholder="Bài hát này cho bạn cảm giác gì?"></textarea>
+                        </div>
+                    </div>
+                    <button class="btn btn-ink" type="submit">✓ Ghi nhận thông tin</button>
+                    <p class="notice">Thông tin sau khi gửi chỉ hiển thị trang xác nhận, không được lưu vào thư viện.</p>
+                </form>
+            </div>
+
+            <aside class="mood-panel" aria-label="Gợi ý theo tâm trạng">
+                <h2>Nghe theo tâm trạng</h2>
+                <ul class="mood-list">
+                    <li style="--c:#ff4fa3"><b>Ballad</b><span>Muốn lắng lại, nhớ ai đó.</span></li>
+                    <li style="--c:#8b5cf6"><b>Rap</b><span>Thích câu chuyện thật và nhịp nhanh.</span></li>
+                    <li style="--c:#e11d48"><b>Đỏ</b><span>Cần năng lượng, tự hào.</span></li>
+                    <li style="--c:#f5a524"><b>Vàng</b><span>Muốn giai điệu quen, mộc mạc.</span></li>
+                    <li style="--c:#14b8a6"><b>Lofi</b><span>Cần tập trung học và làm việc.</span></li>
+                </ul>
+                <p class="notice">Bạn có thể nghe 8 bản nhạc minh họa ngay cả khi không có Internet.</p>
+            </aside>
+        </section>
+
+        <footer class="footer">
+            <span>© 2026 SắcÂm. Nghe nhạc theo màu của riêng bạn.</span>
+            <span>Music for every mood ♫</span>
+        </footer>
+    </main>
+</div>
+</body>
+</html>
